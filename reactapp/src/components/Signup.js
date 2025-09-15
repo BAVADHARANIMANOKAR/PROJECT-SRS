@@ -10,7 +10,7 @@ export default function Signup() {
         fullName: '',
         password: '',
         confirmPassword: '',
-        role: 'STUDENT'
+        role: 'ATTENDEE'
     });
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
@@ -22,7 +22,6 @@ export default function Signup() {
             ...formData,
             [e.target.name]: e.target.value
         });
-        // Clear error when user starts typing
         if (errors[e.target.name]) {
             setErrors({
                 ...errors,
@@ -33,40 +32,38 @@ export default function Signup() {
 
     const validateForm = () => {
         const newErrors = {};
-        
         if (!formData.username.trim()) {
             newErrors.username = 'Username is required';
         } else if (formData.username.length < 3) {
             newErrors.username = 'Username must be at least 3 characters';
         }
-        
+
         if (!formData.email.trim()) {
             newErrors.email = 'Email is required';
         } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
             newErrors.email = 'Email is invalid';
         }
-        
+
         if (!formData.fullName.trim()) {
             newErrors.fullName = 'Full name is required';
         }
-        
+
         if (!formData.password.trim()) {
             newErrors.password = 'Password is required';
         } else if (formData.password.length < 6) {
             newErrors.password = 'Password must be at least 6 characters';
         }
-        
+
         if (formData.password !== formData.confirmPassword) {
             newErrors.confirmPassword = 'Passwords do not match';
         }
-        
+
         return newErrors;
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         const validationErrors = validateForm();
-        
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
             return;
@@ -86,8 +83,7 @@ export default function Signup() {
 
             await api.register(userData);
             setSuccess(true);
-            
-            // Redirect to login after 2 seconds
+
             setTimeout(() => {
                 navigate('/login');
             }, 2000);
@@ -120,12 +116,12 @@ export default function Signup() {
     return (
         <div className="auth-container">
             <div className="auth-card">
-                <h2 className="auth-title">Create Account</h2>
-                
+                <h2 className="auth-title">Join the Event Platform</h2>
+
                 {errors.general && (
                     <div className="error-message">{errors.general}</div>
                 )}
-                
+
                 <form onSubmit={handleSubmit} className="auth-form">
                     <div className="form-group">
                         <label htmlFor="username">Username</label>
@@ -176,7 +172,7 @@ export default function Signup() {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="role">I am a:</label>
+                        <label htmlFor="role">I am signing up as:</label>
                         <select
                             id="role"
                             name="role"
@@ -184,8 +180,9 @@ export default function Signup() {
                             onChange={handleChange}
                             className="form-select"
                         >
-                            <option value="STUDENT">Student</option>
-                            <option value="TEACHER">Teacher</option>
+                            <option value="ATTENDEE">Attendee</option>
+                            <option value="HOST">Host</option>
+                            <option value="ORGANIZER">Organizer</option>
                         </select>
                     </div>
 

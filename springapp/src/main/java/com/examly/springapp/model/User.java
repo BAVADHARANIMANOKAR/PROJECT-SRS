@@ -1,8 +1,5 @@
 package com.examly.springapp.model;
 
-
-
-
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,6 +13,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long userId;
@@ -30,10 +28,13 @@ public class User {
     private String fullName;
 
     @Column(nullable = false, length = 255)
-    private String password; // In production, this should be hashed
+    private String password; // In production, store as hashed
 
     @Column(nullable = false, length = 20)
-    private String role; // "TEACHER" or "STUDENT"
+    private String role; // "HOST" or "ATTENDEE"
+
+    @Column(length = 100)
+    private String organization; // Optional, for event organizations
 
     @Column(nullable = false)
     private LocalDateTime createdAt;

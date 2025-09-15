@@ -1,49 +1,29 @@
+// src/components/Login.js
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as api from '../utils/api';
 
-
 export default function Login({ onLogin }) {
-    const [formData, setFormData] = useState({
-        username: '',
-        password: ''
-    });
+    const [formData, setFormData] = useState({ username: '', password: '' });
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
-        // Clear error when user starts typing
-        if (errors[e.target.name]) {
-            setErrors({
-                ...errors,
-                [e.target.name]: ''
-            });
-        }
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' });
     };
 
     const validateForm = () => {
         const newErrors = {};
-        
-        if (!formData.username.trim()) {
-            newErrors.username = 'Username is required';
-        }
-        
-        if (!formData.password.trim()) {
-            newErrors.password = 'Password is required';
-        }
-        
+        if (!formData.username.trim()) newErrors.username = 'Username or Email is required';
+        if (!formData.password.trim()) newErrors.password = 'Password is required';
         return newErrors;
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         const validationErrors = validateForm();
-        
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
             return;
@@ -51,24 +31,19 @@ export default function Login({ onLogin }) {
 
         setLoading(true);
         setErrors({});
-
         try {
             const response = await api.login(formData);
             const { user } = response.data;
-            
-            // Store user in localStorage for simple session management
+
+            // Store logged-in user in localStorage
             localStorage.setItem('user', JSON.stringify(user));
-            
-            // Call parent component's onLogin if provided
-            if (onLogin) {
-                onLogin(user);
-            }
+            if (onLogin) onLogin(user);
 
             // Redirect based on role
-            if (user.role === 'TEACHER') {
-                navigate('/teacher/dashboard');
-            } else {
-                navigate('/student/dashboard');
+            if (user.role === 'HOST' || user.role === 'ORGANIZER') {
+                navigate('/host/dashboard'); // HostDashboard will read username from localStorage
+            } else if (user.role === 'ATTENDEE') {
+                navigate('/attendee/dashboard'); // Attendee dashboard
             }
         } catch (error) {
             setErrors({
@@ -79,22 +54,16 @@ export default function Login({ onLogin }) {
         }
     };
 
-    const goToSignup = () => {
-        navigate('/signup');
-    };
+    const goToSignup = () => navigate('/signup');
 
     return (
         <div className="auth-container">
             <div className="auth-card">
-                <h2 className="auth-title">Login to Exam System</h2>
-                
-                {errors.general && (
-                    <div className="error-message">{errors.general}</div>
-                )}
-                
+                <h2 className="auth-title">Login to Event Platform</h2>
+                {errors.general && <div className="error-message">{errors.general}</div>}
                 <form onSubmit={handleSubmit} className="auth-form">
                     <div className="form-group">
-                        <label htmlFor="username">Username</label>
+                        <label htmlFor="username">Username / Email</label>
                         <input
                             type="text"
                             id="username"
@@ -102,11 +71,9 @@ export default function Login({ onLogin }) {
                             value={formData.username}
                             onChange={handleChange}
                             className={errors.username ? 'error' : ''}
-                            placeholder="Enter your username"
+                            placeholder="Enter your username or email"
                         />
-                        {errors.username && (
-                            <span className="field-error">{errors.username}</span>
-                        )}
+                        {errors.username && <span className="field-error">{errors.username}</span>}
                     </div>
 
                     <div className="form-group">
@@ -120,28 +87,18 @@ export default function Login({ onLogin }) {
                             className={errors.password ? 'error' : ''}
                             placeholder="Enter your password"
                         />
-                        {errors.password && (
-                            <span className="field-error">{errors.password}</span>
-                        )}
+                        {errors.password && <span className="field-error">{errors.password}</span>}
                     </div>
 
-                    <button 
-                        type="submit" 
-                        className="auth-button"
-                        disabled={loading}
-                    >
+                    <button type="submit" className="auth-button" disabled={loading}>
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
                 </form>
 
                 <div className="auth-footer">
                     <p>
-                        Don't have an account? 
-                        <button 
-                            type="button" 
-                            className="link-button" 
-                            onClick={goToSignup}
-                        >
+                        New to the platform? 
+                        <button type="button" className="link-button" onClick={goToSignup}>
                             Sign up here
                         </button>
                     </p>

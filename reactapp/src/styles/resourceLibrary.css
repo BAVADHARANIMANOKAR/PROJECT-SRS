@@ -1,0 +1,142 @@
+/* src/styles/resourceLibrary.css */
+
+.resource-library-container {
+  padding: 30px 20px;
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.resource-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.resource-header h2 {
+  font-size: 2rem;
+  color: #1845ad;
+  margin: 0;
+}
+
+.upload-section {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.upload-section input[type="file"] {
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.upload-btn {
+  background: linear-gradient(90deg, #e94727, #f09819);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.upload-btn:hover {
+  opacity: 0.85;
+}
+
+.resource-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.resource-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f4f6fc;
+  padding: 14px 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease;
+}
+
+.resource-item:hover {
+  transform: translateY(-2px);
+}
+
+.resource-name {
+  font-size: 1.05rem;
+  color: #333;
+  word-break: break-word;
+  flex: 1;
+}
+
+.resource-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-view {
+  background: #23a2f6;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-view:hover {
+  opacity: 0.85;
+}
+
+.btn-delete {
+  background: #e94727;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-delete:hover {
+  opacity: 0.85;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: #555;
+  margin-top: 60px;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 12px;
+}
+
+.empty-title {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.empty-description {
+  font-size: 1rem;
+  color: #777;
+  max-width: 400px;
+  margin: 0 auto;
+}

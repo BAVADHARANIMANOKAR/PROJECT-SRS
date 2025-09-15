@@ -1,0 +1,109 @@
+/* Container for the profile page */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: #1a202c; /* dark background */
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Profile card */
+.auth-card {
+    background: linear-gradient(145deg, #0ea5e9, #0369a1); /* dark blue gradient */
+    padding: 35px 45px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    width: 100%;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Title */
+.auth-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Form layout */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #cbd5e1; /* lighter text */
+}
+
+.form-group input {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    background-color: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+}
+
+.form-group input:disabled {
+    background-color: rgba(255,255,255,0.05);
+    color: #94a3b8;
+}
+
+/* Footer */
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.auth-footer p {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: #06b6d4; /* cyan accent */
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.link-button:hover {
+    color: #0ea5e9;
+}
+
+/* Loading / user not found message */
+.success-message {
+    text-align: center;
+    color: #06b6d4;
+}
+
+.success-message h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.success-message p {
+    font-size: 16px;
+    color: #cbd5e1;
+}

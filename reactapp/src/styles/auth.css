@@ -1,18 +1,18 @@
-/* Authentication Pages */
+/* Authentication Pages - Dark Theme */
 .auth-container {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #1a202c; /* Dark background */
     padding: 2rem 1rem;
 }
 
 .auth-card {
-    background: white;
+    background: #2d3748; /* Dark card background */
     padding: 3rem;
     border-radius: 20px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
     width: 100%;
     max-width: 450px;
     position: relative;
@@ -28,7 +28,7 @@
     left: 0;
     right: 0;
     height: 5px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #06b6d4 0%, #f97316 100%); /* Cyan to Orange */
 }
 
 .auth-card:hover {
@@ -38,10 +38,9 @@
 .auth-title {
     text-align: center;
     margin-bottom: 2rem;
-    color: #1a202c;
     font-size: 1.8rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #06b6d4 0%, #f97316 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -61,7 +60,7 @@
 
 .form-group label {
     margin-bottom: 0.5rem;
-    color: #2d3748;
+    color: #e2e8f0; /* Light text */
     font-weight: 600;
     font-size: 0.9rem;
     letter-spacing: 0.025em;
@@ -72,35 +71,36 @@
 .form-group textarea {
     width: 100%;
     padding: 0.9rem 1rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #4a5568;
     border-radius: 10px;
     font-size: 1rem;
     transition: all 0.3s ease;
     box-sizing: border-box;
     font-family: inherit;
-    background: #f8fafc;
+    background: #1a202c;
+    color: #e2e8f0;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #667eea;
-    background: white;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    border-color: #06b6d4;
+    background: #2d3748;
+    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
     transform: translateY(-1px);
 }
 
 .form-group input.error,
 .form-group select.error,
 .form-group textarea.error {
-    border-color: #e53e3e;
-    background: #fed7d7;
-    box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.1);
+    border-color: #f87171;
+    background: #742a2a;
+    box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.2);
 }
 
 .field-error {
-    color: #e53e3e;
+    color: #f87171;
     font-size: 0.8rem;
     margin-top: 0.3rem;
     font-weight: 500;
@@ -120,18 +120,18 @@
 }
 
 .success-message h2 {
-    color: #22543d;
+    color: #38a169;
     margin-bottom: 1rem;
     font-size: 1.5rem;
 }
 
 .success-message p {
-    color: #2f855a;
+    color: #68d391;
     font-size: 1rem;
 }
 
 .auth-button {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #06b6d4 0%, #f97316 100%);
     color: white;
     border: none;
     padding: 1rem 1.5rem;
@@ -141,13 +141,13 @@
     cursor: pointer;
     transition: all 0.3s ease;
     margin-top: 0.5rem;
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
     letter-spacing: 0.025em;
 }
 
 .auth-button:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
 }
 
 .auth-button:active {
@@ -155,7 +155,7 @@
 }
 
 .auth-button:disabled {
-    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    background: linear-gradient(135deg, #4a5568 0%, #718096 100%);
     cursor: not-allowed;
     transform: none;
     box-shadow: none;
@@ -165,19 +165,19 @@
     text-align: center;
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #4a5568;
 }
 
 .auth-footer p {
     margin: 0;
-    color: #718096;
+    color: #a0aec0;
     font-size: 0.9rem;
 }
 
 .link-button {
     background: none;
     border: none;
-    color: #667eea;
+    color: #06b6d4;
     cursor: pointer;
     text-decoration: none;
     font-size: inherit;
@@ -188,13 +188,13 @@
 }
 
 .link-button:hover {
-    color: #5a67d8;
+    color: #0bc5ea;
     text-decoration: underline;
     transform: translateY(-1px);
 }
 
 .form-select {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%234a5568' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a0aec0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
     background-position: right 12px center;
     background-repeat: no-repeat;
     background-size: 16px 12px;
@@ -206,7 +206,7 @@
 /* Password strength indicator */
 .password-strength {
     height: 4px;
-    background: #e2e8f0;
+    background: #4a5568;
     border-radius: 2px;
     margin-top: 0.5rem;
     overflow: hidden;
@@ -218,8 +218,8 @@
     transition: all 0.3s ease;
 }
 
-.strength-weak { background: #e53e3e; width: 25%; }
-.strength-fair { background: #dd6b20; width: 50%; }
+.strength-weak { background: #f87171; width: 25%; }
+.strength-fair { background: #f6ad55; width: 50%; }
 .strength-good { background: #38a169; width: 75%; }
 .strength-strong { background: #22543d; width: 100%; }
 
